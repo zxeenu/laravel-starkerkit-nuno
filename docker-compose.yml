@@ -1,0 +1,12 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: php84-app
+    user: "${UID:-1000}:${GID:-1000}"
+    ports:
+      - "8888:8000"
+    volumes:
+      - ./:/var/www
+    working_dir: /var/www/backend
